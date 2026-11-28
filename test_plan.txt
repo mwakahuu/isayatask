@@ -1,0 +1,72 @@
+Mama Neema's Shop - Part A5 and Part C test plan
+Run cases in order. Use a fresh program session for each case except tests 12 and 14,
+which continue the same session used for test 11. PASS means the stated behavior
+was observed.
+
+1. Main menu: type abc, then 0
+   Expected: "Please enter a whole number" is shown and the menu is displayed again; program exits cleanly.
+   Result: PASS
+
+2. Add product: choose 1; name "sUGAR 1kg"; then name "Tea"; price 500; quantity 2
+   Expected: duplicate is rejected, the name prompt repeats, and Tea is added once.
+   Result: PASS
+
+3. Add product: choose 1; name "Milk"; price 525; then price 500; quantity 2
+   Expected: invalid price is rejected, the price prompt repeats, and Milk is added.
+   Result: PASS
+
+4. Add product: choose 1; name "Milk"; price 500; quantity -1; then quantity 2
+   Expected: negative stock is rejected, the quantity prompt repeats, and Milk is added.
+   Result: PASS
+
+5. Add product: choose 1; name "Milk"; price 500; quantity 2
+   Expected: Milk is added and appears in the product list.
+   Result: PASS
+
+6. Restock missing product: choose 3; name "Unknown"; quantity 3
+   Expected: a clear "not found" message; stock remains unchanged.
+   Result: PASS
+
+7. Restock existing product: choose 3; name "sugar 1KG"; quantity 2
+   Expected: Sugar is found ignoring case, and its stock increases from 20 to 22.
+   Result: PASS
+
+8. Basket oversell: choose 4; add Rice 1kg quantity 5; try Rice 1kg quantity 4; type done
+   Expected: second request is refused and says 3 are available; the first 5 remain in basket.
+   Result: PASS
+
+9. Reject unknown sale item: choose 4; enter "Unknown"; type done
+   Expected: item is rejected as not found; no stock changes and no sale is recorded.
+   Result: PASS
+
+10. Cancel undersized payment: choose 4; add Soap bar quantity 1; type done; pay 1000
+    Expected: insufficient payment message; sale is cancelled and Soap remains at 30.
+    Result: PASS
+
+11. Complete a sale: choose 4; add Soap bar quantity 1; type done; pay 1500
+    Expected: final amount 1200, change 300 (one 200 and one 100), Soap stock 29.
+    Result: PASS
+
+12. Low and out stock labels: in the test 11 session, choose 2 after completing the sale
+    Expected: Cooking oil (4) and Bread (5) show LOW; Soap shows stock 29 without a tag; none are OUT.
+    Result: PASS
+
+13. Empty basket: choose 4; type done immediately
+    Expected: sale is cancelled as empty; no sale count or stock changes.
+    Result: PASS
+
+14. End-of-day with a completed sale: in the test 11 session, choose 5 after the sale
+    Expected: one completed sale, 1200 money taken, and Soap bar as best seller by units.
+    Result: PASS
+
+15. End-of-day with no completed sales: start a fresh program and choose 5
+    Expected: a clear no-sales message rather than zero totals or an invalid product.
+    Result: PASS
+
+16. Invalid quantity input: choose 4; enter Sugar 1kg; quantity abc; quantity 1; done; pay 3000
+    Expected: "Please enter a whole number" is shown, quantity prompt repeats, and the sale completes.
+    Result: PASS
+
+17. Unrepresentable change: choose 4; add Soap bar quantity 1; type done; pay 1201; choose 2
+    Expected: sale is cancelled because 1 unit of change cannot be made; Soap remains at 30.
+    Result: PASS

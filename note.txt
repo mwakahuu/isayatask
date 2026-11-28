@@ -1,0 +1,7 @@
+A1 and Part C receipt check
+
+The A1 basket subtotal after product discounts is 58,360:
+Sugar 1kg 27,000; Soap bar 12,960; Cooking oil 1L 13,000; Bread 5,400.
+The big basket discount is 2,918, so 55,442 rounds down to 55,400.
+Payment of 60,000 gives 4,600 change. The Part C calculation follows the same
+discount order and amount. Stock is reduced only after successful payment.
